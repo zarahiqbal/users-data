@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Users Data</title>
+<style>
+    /* Background & Base Styling */
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ece9e6, #ffffff);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+        color: #333;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+
+    /* Container Layout */
+    .container {
+        display: flex;
+        gap: 25px;
+        width: 100%;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    /* Card Styling */
+    .card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    /* User List Column */
+    .column1 {
+        flex: 1;
+        min-width: 250px;
+    }
+
+    .user-list {
+        cursor: pointer;
+        font-weight: 500;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        background: #f4f4f4;
+        transition: all 0.3s ease;
+    }
+
+    .user-list:hover {
+        background-color: #34495e;
+        color: #fff;
+        transform: scale(1.02);
+    }
+
+    /* Form Column */
+    .column {
+        flex: 2;
+    }
+
+    .area {
+        margin: 15px 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #34495e;
+    }
+
+    .inputs, select {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+
+    .inputs:focus, select:focus {
+        border-color: #34495e;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+        margin-right: 6px;
+    }
+
+    .button {
+        background: #34495e;
+        color: #fff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .button:hover {
+        background: #2c3e50;
+        transform: translateY(-2px);
+    }
+
+    /* Table Styling */
+    #userDataTable {
+        max-width: 900px;
+        width: 100%;
+        margin: 40px auto;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 15px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        text-align: center;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    th {
+        background-color: #34495e;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background: #f9f9f9;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- User Names -->
+    <div class="card column1" id="userColumn">
+        <h2>User Names</h2>
+        <div id="userList"></div>
+    </div>
+
+    <!-- User Form -->
+    <div class="card column" id="formDataColumn">
+        <h2>User Data Form</h2>
+        <form id="userDataForm">
+            <div class="area">
+                <label for="name">Name:</label>
+                <input class="inputs" type="text" id="name" name="name">
+            </div>   
+
+            <div class="area">
+                <label>Gender:</label>
+                <div>
+                    <input type="radio" id="male" name="gender" value="Male">
+                    <label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="Female">
+                    <label for="female">Female</label>
+                </div>
+            </div>
+
+            <div class="area">
+                <label>Interests:</label>
+                <div>
+                    <input type="checkbox" id="webApps" name="interest" value="Web Apps">
+                    <label for="webApps">Web Apps</label>
+                    <input type="checkbox" id="ml" name="interest" value="ML">
+                    <label for="ml">ML</label>
+                    <input type="checkbox" id="mobileApps" name="interest" value="Mobile Apps">
+                    <label for="mobileApps">Mobile Apps</label>
+                </div>
+            </div>
+
+            <div class="area">
+                <label for="country">Country:</label>
+                <select class="inputs" id="country" name="country">
+                    <option value="United States">United States</option>
+                    <option value="Canada">Canada</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Australia">Australia</option>
+                </select>
+            </div>
+
+            <div class="area">
+                <label for="city">City:</label>
+                <input class="inputs" type="text" id="city" name="city">
+            </div>
+
+            <div class="area" style="align-items:center;">
+                <button class="button" type="button" onclick="showData()">Show Data</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="userDataTable"></div>
+
+<script>
+   function fetchUsers() {
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE) {
+            if (xhr.status === 200) {
+                var users = JSON.parse(xhr.responseText).users;
+                displayUsers(users);
+            } else {
+                console.error('Failed to fetch users.');
+            }
+        }
+    };
+    xhr.open('GET', 'http://192.155.90.208/users.json', true);
+    xhr.send();
+}
+
+function displayUsers(users) {
+    var userListDiv = document.getElementById('userList');
+    userListDiv.innerHTML = '';
+    users.forEach(function(user) {
+        var div = document.createElement('div');
+        div.classList.add('user-list');
+        div.textContent = user.name;
+        div.addEventListener('click', function() {
+            populateForm(user);
+        });
+        userListDiv.appendChild(div);
+    });
+}
+
+function populateForm(user) {
+    document.getElementById('userDataForm').reset();
+    document.getElementById('name').value = user.name;
+    document.getElementById(user.gender.toLowerCase()).checked = true;
+    var interests = document.querySelectorAll('input[name="interest"]');
+    interests.forEach(function(interest) {
+        if (user.interest === interest.value) {
+            interest.checked = true;
+        }
+    });
+    document.getElementById('country').value = user.country;
+    document.getElementById('city').value = user.city;
+}
+
+function showData() {
+    var formData = new FormData(document.getElementById('userDataForm'));
+    var tableHTML = '<h2>Selected Data</h2><table><tr><th>Field</th><th>Value</th></tr>';
+    for (var pair of formData.entries()) {
+        tableHTML += '<tr><td>' + pair[0] + '</td><td>' + pair[1] + '</td></tr>';
+    }
+    tableHTML += '</table>';
+    document.getElementById('userDataTable').innerHTML = tableHTML;
+}
+
+window.onload = function() {
+    fetchUsers();
+};
+</script>
+
+</body>
+</html>
